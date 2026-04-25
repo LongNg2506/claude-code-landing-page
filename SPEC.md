@@ -38,6 +38,8 @@ Inspired by Swiss luxury watch brands — clean layouts with generous whitespace
 - **Roman numeral falling:** CSS keyframe animation (18-26s, staggered delays). Falls to 88vh → bounces up to 84vh → settles at 87vh (multi-step bounce). Stays at bottom ~75% of duration. Fades out at end.
 - **Roman numeral collision:** JavaScript checks settled numerals every 80ms (within 40px proximity, within 50px of viewport bottom). Touching numerals get a `.touching` CSS class: glow text-shadow, scale(1.2), accent color, and elevated z-index. Resets on each check pass.
 - **Counters:** Count-up animation triggered on viewport entry
+- **Button animations:** Primary CTA buttons have shimmer sweep (light bar slides across on hover), glow pulse (ambient light breathing 2.5s loop), and ripple click effect. Secondary buttons have border glow on hover. Nav links have slide-in underline on hover.
+- **Glow & shadow effects:** Stats numbers glow on hover. Social icons spin 360° on hover with border glow. CTA section background blob pulses opacity/scale (4s). Product "Xem chi tiết" button scales on hover. Card hover-glow-border adds box-shadow + inset glow. All glow effects adapt for light theme.
 - **Micro-interactions:** Scale 0.95 on button press, border glow on card hover
 - **Modal/Drawer:** Slide-in from right + backdrop fade
 - **Accordion:** Max-height transition + icon rotation

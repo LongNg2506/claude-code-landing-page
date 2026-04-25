@@ -312,6 +312,182 @@
     /* Star fill color */
     .star-filled { color: var(--accent); fill: var(--accent); }
     .star-empty { color: var(--border-color); }
+
+    /* ========== NEW BUTTON & GLOW ANIMATIONS ========== */
+
+    /* Shimmer sweep effect on primary buttons */
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-shimmer::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -75%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(
+        to right,
+        transparent,
+        rgba(255, 255, 255, 0.15),
+        transparent
+      );
+      transform: skewX(-25deg);
+      transition: left 0.5s ease;
+    }
+    .btn-shimmer:hover::before {
+      left: 125%;
+    }
+
+    /* Glow pulse for accent buttons */
+    @keyframes glowPulse {
+      0%, 100% { box-shadow: 0 0 8px rgba(229, 231, 235, 0.15), 0 0 20px rgba(229, 231, 235, 0.05); }
+      50% { box-shadow: 0 0 18px rgba(229, 231, 235, 0.3), 0 0 40px rgba(229, 231, 235, 0.1), 0 0 60px rgba(229, 231, 235, 0.05); }
+    }
+    .btn-glow-pulse {
+      animation: glowPulse 2.5s ease-in-out infinite;
+    }
+    .btn-glow-pulse:hover {
+      animation: none;
+      box-shadow: 0 0 20px rgba(229, 231, 235, 0.4), 0 0 50px rgba(229, 231, 235, 0.15);
+    }
+
+    /* Floating shadow on hover for cards */
+    @keyframes floatShadow {
+      0%, 100% { box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2), 0 1px 3px rgba(0, 0, 0, 0.1); }
+      50% { box-shadow: 0 12px 40px rgba(0, 0, 0, 0.35), 0 4px 12px rgba(0, 0, 0, 0.15); }
+    }
+    .card-float-shadow {
+      animation: floatShadow 3s ease-in-out infinite;
+    }
+
+    /* Border glow on hover for interactive elements */
+    @keyframes borderGlow {
+      0%, 100% { border-color: var(--border-color); box-shadow: 0 0 0 rgba(229, 231, 235, 0); }
+      50% { border-color: var(--accent); box-shadow: 0 0 15px rgba(229, 231, 235, 0.1), inset 0 0 10px rgba(229, 231, 235, 0.03); }
+    }
+    .hover-glow-border {
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .hover-glow-border:hover {
+      border-color: var(--accent) !important;
+      box-shadow: 0 0 20px rgba(229, 231, 235, 0.15), 0 0 40px rgba(229, 231, 235, 0.05), inset 0 0 15px rgba(229, 231, 235, 0.03);
+    }
+
+    /* Light theme glow overrides */
+    .light .btn-glow-pulse {
+      animation-name: glowPulseLight;
+    }
+    @keyframes glowPulseLight {
+      0%, 100% { box-shadow: 0 0 8px rgba(11, 11, 13, 0.1), 0 0 20px rgba(11, 11, 13, 0.05); }
+      50% { box-shadow: 0 0 18px rgba(11, 11, 13, 0.2), 0 0 40px rgba(11, 11, 13, 0.08), 0 0 60px rgba(11, 11, 13, 0.04); }
+    }
+    .light .hover-glow-border:hover {
+      box-shadow: 0 0 20px rgba(11, 11, 13, 0.1), 0 0 40px rgba(11, 11, 13, 0.05), inset 0 0 15px rgba(11, 11, 13, 0.03);
+    }
+
+    /* Ripple click effect */
+    .btn-ripple {
+      position: relative;
+      overflow: hidden;
+    }
+    .btn-ripple::after {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 50%;
+      left: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 60%);
+      transform: translate(-50%, -50%) scale(0);
+      opacity: 0;
+      transition: transform 0.5s ease, opacity 0.5s ease;
+    }
+    .btn-ripple:active::after {
+      transform: translate(-50%, -50%) scale(2);
+      opacity: 1;
+      transition: 0s;
+    }
+
+    /* Icon bounce on button hover */
+    .btn-icon-bounce:hover .icon-animated {
+      animation: iconBounce 0.4s ease;
+    }
+    @keyframes iconBounce {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(4px); }
+      75% { transform: translateX(2px); }
+    }
+
+    /* CTA section glow blob animation */
+    @keyframes blobGlow {
+      0%, 100% { opacity: 0.04; transform: translate(-50%, -50%) scale(1); }
+      50% { opacity: 0.08; transform: translate(-50%, -50%) scale(1.15); }
+    }
+    .blob-animated {
+      animation: blobGlow 4s ease-in-out infinite;
+    }
+
+    /* Accent text shimmer */
+    @keyframes textShimmer {
+      0% { background-position: -200% center; }
+      100% { background-position: 200% center; }
+    }
+    .text-shimmer-animate {
+      background: linear-gradient(90deg, var(--text-primary) 0%, var(--accent) 40%, var(--text-primary) 60%, var(--accent) 80%, var(--text-primary) 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: textShimmer 4s linear infinite;
+    }
+    .light .text-shimmer-animate {
+      background: linear-gradient(90deg, var(--text-primary) 0%, var(--accent) 40%, var(--text-primary) 60%, var(--accent) 80%, var(--text-primary) 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Navigation link underline slide */
+    .nav-link {
+      position: relative;
+    }
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 1px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Social icon hover spin */
+    .social-icon:hover svg {
+      transform: rotateY(360deg);
+      transition: transform 0.5s ease;
+    }
+
+    /* Stats counter glow */
+    .stat-glow {
+      text-shadow: 0 0 20px rgba(229, 231, 235, 0.2);
+      transition: text-shadow 0.3s ease;
+    }
+    .stat-glow:hover {
+      text-shadow: 0 0 30px rgba(229, 231, 235, 0.5), 0 0 60px rgba(229, 231, 235, 0.2);
+    }
+    .light .stat-glow {
+      text-shadow: 0 0 20px rgba(11, 11, 13, 0.1);
+    }
+    .light .stat-glow:hover {
+      text-shadow: 0 0 30px rgba(11, 11, 13, 0.25), 0 0 60px rgba(11, 11, 13, 0.1);
+    }
   </style>
 </head>
 <body class="bg-[var(--bg-primary)] text-[var(--text-primary)]">
@@ -325,11 +501,11 @@
 
         <!-- Desktop Menu -->
         <div class="hidden lg:flex items-center gap-8">
-          <a href="#collections" class="text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors text-sm tracking-wide uppercase">Bộ Sưu Tập</a>
-          <a href="#products" class="text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors text-sm tracking-wide uppercase">Sản Phẩm</a>
-          <a href="#solution" class="text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors text-sm tracking-wide uppercase">Cam Kết</a>
-          <a href="#reviews" class="text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors text-sm tracking-wide uppercase">Đánh Giá</a>
-          <a href="#faq" class="text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors text-sm tracking-wide uppercase">Liên Hệ</a>
+          <a href="#collections" class="text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors text-sm tracking-wide uppercase nav-link">Bộ Sưu Tập</a>
+          <a href="#products" class="text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors text-sm tracking-wide uppercase nav-link">Sản Phẩm</a>
+          <a href="#solution" class="text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors text-sm tracking-wide uppercase nav-link">Cam Kết</a>
+          <a href="#reviews" class="text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors text-sm tracking-wide uppercase nav-link">Đánh Giá</a>
+          <a href="#faq" class="text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors text-sm tracking-wide uppercase nav-link">Liên Hệ</a>
         </div>
 
         <!-- Right Actions -->
@@ -353,7 +529,7 @@
             <span id="cartBadge" class="cart-count hidden">0</span>
           </button>
           <!-- CTA -->
-          <a href="#products" class="hidden md:inline-flex items-center gap-2 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--bg-primary)] font-semibold text-sm px-5 py-2.5 rounded-full transition-all duration-200 btn-press hover:scale-95">
+          <a href="#products" class="hidden md:inline-flex items-center gap-2 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--bg-primary)] font-semibold text-sm px-5 py-2.5 rounded-full transition-all duration-200 btn-press btn-shimmer btn-glow-pulse btn-ripple hover:scale-95">
             Mua Ngay
           </a>
           <!-- Mobile Hamburger -->
@@ -434,11 +610,11 @@
             Khám phá những mẫu đồng hồ nam sang trọng, tinh tế và bền bỉ — phù hợp cho công việc, sự kiện và phong cách hằng ngày.
           </p>
           <div class="fade-up fade-up-delay-3 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-12">
-            <a href="#products" class="inline-flex items-center justify-center gap-2 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--bg-primary)] font-semibold px-8 py-3.5 rounded-full transition-all duration-200 btn-press hover:scale-95">
+            <a href="#products" class="inline-flex items-center justify-center gap-2 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--bg-primary)] font-semibold px-8 py-3.5 rounded-full transition-all duration-200 btn-press btn-shimmer btn-glow-pulse btn-ripple hover:scale-95">
               <span>Xem Sản Phẩm</span>
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </a>
-            <a href="#collections" class="inline-flex items-center justify-center gap-2 border border-[var(--border-color)] text-[var(--text-primary)] hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--bg-primary)] font-semibold px-8 py-3.5 rounded-full transition-all duration-200 btn-press hover:scale-95">
+            <a href="#collections" class="inline-flex items-center justify-center gap-2 border border-[var(--border-color)] text-[var(--text-primary)] hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--bg-primary)] font-semibold px-8 py-3.5 rounded-full transition-all duration-200 btn-press hover-glow-border hover:scale-95">
               <i data-lucide="watch" class="w-4 h-4"></i>
               Xem Bộ Sưu Tập
             </a>
@@ -446,21 +622,21 @@
           <!-- Stats -->
           <div class="fade-up fade-up-delay-4 flex flex-col sm:flex-row gap-6 sm:gap-10 justify-center lg:justify-start">
             <div class="text-center sm:text-left">
-              <div class="font-heading text-2xl lg:text-3xl font-bold accent-text">
+              <div class="font-heading text-2xl lg:text-3xl font-bold accent-text stat-glow">
                 <span class="count-up" data-target="100">0</span>+
               </div>
               <div class="text-[var(--text-secondary)] text-sm mt-1">Mẫu đồng hồ</div>
             </div>
             <div class="w-px bg-[var(--border-color)] hidden sm:block mx-2"></div>
             <div class="text-center sm:text-left">
-              <div class="font-heading text-2xl lg:text-3xl font-bold accent-text">
+              <div class="font-heading text-2xl lg:text-3xl font-bold accent-text stat-glow">
                 <span class="count-up" data-target="12">0</span>
               </div>
               <div class="text-[var(--text-secondary)] text-sm mt-1">Tháng bảo hành</div>
             </div>
             <div class="w-px bg-[var(--border-color)] hidden sm:block mx-2"></div>
             <div class="text-center sm:text-left">
-              <div class="font-heading text-2xl lg:text-3xl font-bold accent-text">
+              <div class="font-heading text-2xl lg:text-3xl font-bold accent-text stat-glow">
                 <span class="count-up" data-target="63">0</span>
               </div>
               <div class="text-[var(--text-secondary)] text-sm mt-1">Tỉnh thành</div>
@@ -774,7 +950,7 @@
   <!-- ======================== CTA SECTION ======================== -->
   <section class="py-20 lg:py-32 bg-[var(--bg-secondary)] relative overflow-hidden">
     <div class="absolute inset-0 pointer-events-none">
-      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[var(--accent)] opacity-[0.04] rounded-full blur-3xl"></div>
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[var(--accent)] opacity-[0.04] rounded-full blur-3xl blob-animated"></div>
     </div>
     <div class="max-w-7xl mx-auto px-6 lg:px-8 relative">
       <div class="max-w-2xl mx-auto text-center">
@@ -797,7 +973,7 @@
               <label class="block text-sm font-medium mb-2">Email hoặc Số điện thoại</label>
               <input type="text" placeholder="Nhập email hoặc số điện thoại" required class="w-full bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[var(--accent)] transition-colors placeholder:text-[var(--text-secondary)]" />
             </div>
-            <button type="submit" class="w-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--bg-primary)] font-semibold py-3.5 rounded-xl transition-all duration-200 btn-press hover:scale-[0.98] flex items-center justify-center gap-2">
+            <button type="submit" class="w-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--bg-primary)] font-semibold py-3.5 rounded-xl transition-all duration-200 btn-press btn-shimmer btn-ripple hover:scale-[0.98] flex items-center justify-center gap-2">
               <span>Nhận Tư Vấn</span>
               <i data-lucide="arrow-right" class="w-4 h-4"></i>
             </button>
@@ -843,19 +1019,19 @@
           </p>
           <div class="flex items-center gap-3">
             <!-- Facebook -->
-            <a href="#" class="w-9 h-9 rounded-full bg-[var(--bg-secondary)] border border-[var(--border-color)] flex items-center justify-center hover:border-[var(--accent)] transition-colors">
+            <a href="#" class="w-9 h-9 rounded-full bg-[var(--bg-secondary)] border border-[var(--border-color)] flex items-center justify-center hover:border-[var(--accent)] transition-colors social-icon hover-glow-border">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
             </a>
             <!-- Instagram -->
-            <a href="#" class="w-9 h-9 rounded-full bg-[var(--bg-secondary)] border border-[var(--border-color)] flex items-center justify-center hover:border-[var(--accent)] transition-colors">
+            <a href="#" class="w-9 h-9 rounded-full bg-[var(--bg-secondary)] border border-[var(--border-color)] flex items-center justify-center hover:border-[var(--accent)] transition-colors social-icon hover-glow-border">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
             </a>
             <!-- YouTube -->
-            <a href="#" class="w-9 h-9 rounded-full bg-[var(--bg-secondary)] border border-[var(--border-color)] flex items-center justify-center hover:border-[var(--accent)] transition-colors">
+            <a href="#" class="w-9 h-9 rounded-full bg-[var(--bg-secondary)] border border-[var(--border-color)] flex items-center justify-center hover:border-[var(--accent)] transition-colors social-icon hover-glow-border">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.54C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="var(--bg-secondary)"/></svg>
             </a>
             <!-- LinkedIn -->
-            <a href="#" class="w-9 h-9 rounded-full bg-[var(--bg-secondary)] border border-[var(--border-color)] flex items-center justify-center hover:border-[var(--accent)] transition-colors">
+            <a href="#" class="w-9 h-9 rounded-full bg-[var(--bg-secondary)] border border-[var(--border-color)] flex items-center justify-center hover:border-[var(--accent)] transition-colors social-icon hover-glow-border">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
             </a>
           </div>
@@ -894,7 +1070,7 @@
           <p class="text-[var(--text-secondary)] text-sm leading-relaxed mb-4">Nhận thông tin mẫu mới và ưu đãi đồng hồ miễn phí</p>
           <form class="flex gap-2" onsubmit="event.preventDefault(); this.querySelector('input').value=''; alert('Cảm ơn bạn! Đã đăng ký nhận ưu đãi.');">
             <input type="email" placeholder="Email của bạn" required class="flex-1 bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[var(--accent)] transition-colors placeholder:text-[var(--text-secondary)] min-w-0" />
-            <button type="submit" class="bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--bg-primary)] font-semibold px-4 py-2.5 rounded-xl transition-all duration-200 btn-press flex-shrink-0">
+            <button type="submit" class="bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--bg-primary)] font-semibold px-4 py-2.5 rounded-xl transition-all duration-200 btn-press btn-shimmer btn-ripple flex-shrink-0">
               <i data-lucide="send" class="w-4 h-4"></i>
             </button>
           </form>
@@ -1188,7 +1364,7 @@
           <div class="relative aspect-square overflow-hidden bg-[var(--bg-muted)] cursor-pointer" onclick="openProductModal(${p.id})">
             <img src="${p.img}" alt="${p.name}" class="product-img w-full h-full object-cover" onerror="this.src='https://picsum.photos/seed/${p.id}/400/400'" />
             <div class="absolute inset-0 bg-black/0 hover:bg-black/20 transition-colors duration-300 flex items-center justify-center opacity-0 hover:opacity-100">
-              <button class="bg-white/90 text-black font-medium text-xs px-4 py-2 rounded-full">Xem chi tiết</button>
+              <button class="bg-white/90 text-black font-medium text-xs px-4 py-2 rounded-full hover:bg-white hover:scale-105 transition-all duration-200">Xem chi tiết</button>
             </div>
           </div>
           <div class="p-5">
