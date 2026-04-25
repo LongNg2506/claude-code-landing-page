@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Royal Time — Đồng Hồ Nam Cao Cấp</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            bgPrimary: 'var(--bg-primary)',
+            bgSecondary: 'var(--bg-secondary)',
+            bgMuted: 'var(--bg-muted)',
+            textPrimary: 'var(--text-primary)',
+            textSecondary: 'var(--text-secondary)',
+            borderCustom: 'var(--border-color)',
+            accent: 'var(--accent)',
+            accentHover: 'var(--accent-hover)',
+          },
+          fontFamily: {
+            heading: ['Cormorant Garamond', 'serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+        }
+      }
+    }
+  </script>
+  <style>
+    :root {
+      --bg-primary: #0B0B0D;
+      --bg-secondary: #16171A;
+      --bg-muted: #24262B;
+      --text-primary: #F5F5F5;
+      --text-secondary: #A6A6A6;
+      --border-color: #2F3137;
+      --accent: #E5E7EB;
+      --accent-hover: #D8DADF;
+      --card-shadow-hover: 0 8px 40px rgba(229, 231, 235, 0.08);
+      --nav-bg: rgba(11, 11, 13, 0.75);
+    }
+    .light {
+      --bg-primary: #F5F5F5;
+      --bg-secondary: #FFFFFF;
+      --bg-muted: #ECEEF1;
+      --text-primary: #0B0B0D;
+      --text-secondary: #555B66;
+      --border-color: #D8DADF;
+      --accent: #0B0B0D;
+      --accent-hover: #24262B;
+      --card-shadow-hover: 0 8px 40px rgba(0, 0, 0, 0.08);
+      --nav-bg: rgba(245, 245, 245, 0.85);
+    }
+    * { transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+    }
+    .font-heading { font-family: 'Cormorant Garamond', serif; }
+    .text-accent-gradient {
+      background: linear-gradient(135deg, #FFFFFF, #C7CBD1, #8A8F98);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    /* Floating animation */
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-14px); }
+    }
+    /* Animated clock */
+    @keyframes second-hand {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes minute-hand {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes hour-hand {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes clock-rotate {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    /* Hero image carousel */
+    .hero-slide { transition: opacity 1s ease-in-out; }
+    /* Falling roman numerals — fall fast, bounce at bottom, pile up, fade out */
+    @keyframes roman-fall {
+      0% {
+        transform: translateY(-60px) rotate(0deg);
+        opacity: 0;
+      }
+      3% { opacity: 0.15; }
+      18% {
+        opacity: 0.15;
+        transform: translateY(88vh) rotate(270deg);
+      }
+      /* Bounce: hit bottom (88vh) → bounce up to 84vh → settle at 87vh */
+      20% {
+        opacity: 0.15;
+        transform: translateY(84vh) rotate(278deg);
+      }
+      21.5% {
+        opacity: 0.15;
+        transform: translateY(88vh) rotate(283deg);
+      }
+      23% {
+        opacity: 0.15;
+        transform: translateY(86vh) rotate(287deg);
+      }
+      24.5% {
+        opacity: 0.15;
+        transform: translateY(88vh) rotate(291deg);
+      }
+      26% {
+        opacity: 0.15;
+        transform: translateY(87vh) rotate(295deg);
+      }
+      /* Stay at bottom — pile up */
+      75% {
+        opacity: 0.12;
+        transform: translateY(87vh) rotate(330deg);
+      }
+      82% {
+        opacity: 0.08;
+        transform: translateY(87vh) rotate(345deg);
+      }
+      /* Fade out */
+      90% {
+        opacity: 0;
+        transform: translateY(87vh) rotate(355deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(87vh) rotate(360deg);
+      }
+    }
+    .roman-char {
+      position: absolute;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      opacity: 0;
+      pointer-events: none;
+      animation: roman-fall linear infinite;
+      text-shadow: 0 0 10px rgba(229, 231, 235, 0.1);
+      transition: text-shadow 0.15s ease, color 0.15s ease;
+    }
+    .roman-char.touching {
+      text-shadow:
+        0 0 15px rgba(229, 231, 235, 0.7),
+        0 0 35px rgba(229, 231, 235, 0.35),
+        0 0 6px rgba(229, 231, 235, 0.5);
+      color: var(--accent) !important;
+      transform: scale(1.2) !important;
+      z-index: 2;
+    }
+    .light .roman-char.touching {
+      text-shadow:
+        0 0 15px rgba(11, 11, 13, 0.5),
+        0 0 35px rgba(11, 11, 13, 0.25),
+        0 0 6px rgba(11, 11, 13, 0.35);
+      color: var(--bg-primary) !important;
+    }
+    .float-anim { animation: float 4s ease-in-out infinite; }
+    /* Fade-up on load */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { opacity: 0; animation: fadeUp 0.8s ease-out forwards; }
+    .fade-up-delay-1 { animation-delay: 0.15s; }
+    .fade-up-delay-2 { animation-delay: 0.3s; }
+    .fade-up-delay-3 { animation-delay: 0.45s; }
+    .fade-up-delay-4 { animation-delay: 0.6s; }
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    /* Button press */
+    .btn-press:active { transform: scale(0.95) !important; }
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg-primary); }
+    ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+    /* Accordion */
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease, padding 0.35s ease;
+    }
+    .faq-item.open .faq-answer { max-height: 300px; }
+    .faq-item.open .faq-icon { transform: rotate(180deg); }
+    .faq-icon { transition: transform 0.3s ease; }
+    /* Nav scroll */
+    .nav-scrolled {
+      background: var(--nav-bg) !important;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-color) !important;
+    }
+    /* Product card hover */
+    .product-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--card-shadow-hover);
+      border-color: var(--accent) !important;
+    }
+    .product-card .product-img {
+      transition: transform 0.4s ease;
+    }
+    .product-card:hover .product-img { transform: scale(1.05); }
+    /* Collection card */
+    .collection-card {
+      transition: transform 0.3s ease;
+    }
+    .collection-card:hover { transform: scale(1.02); }
+    /* Drawer */
+    .drawer {
+      transform: translateX(100%);
+      transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .drawer.open { transform: translateX(0); }
+    /* Modal */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .modal-backdrop.show {
+      opacity: 1;
+      pointer-events: all;
+    }
+    .modal-card {
+      transform: scale(0.92) translateY(20px);
+      transition: transform 0.3s ease;
+    }
+    .modal-backdrop.show .modal-card {
+      transform: scale(1) translateY(0);
+    }
+    /* Mobile menu */
+    .mobile-menu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease, opacity 0.4s ease;
+      opacity: 0;
+    }
+    .mobile-menu.open {
+      max-height: 400px;
+      opacity: 1;
+    }
+    /* Cart badge */
+    .cart-count {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      width: 18px;
+      height: 18px;
+      background: var(--text-primary);
+      color: var(--bg-primary);
+      font-size: 10px;
+      font-weight: 700;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    /* Filter tab active */
+    .filter-tab.active {
+      background: var(--text-primary);
+      color: var(--bg-primary);
+      border-color: var(--text-primary);
+    }
+    .filter-tab.active:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: var(--bg-primary);
+    }
+    /* Light theme overrides */
+    .light .text-accent-gradient {
+      background: linear-gradient(135deg, #0B0B0D, #555B66, #8A8F98);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    /* Hover card accent border */
+    .hover-accent:hover {
+      border-color: var(--accent) !important;
+    }
+    /* Stats accent */
+    .accent-text { color: var(--accent); }
+    /* Star fill color */
+    .star-filled { color: var(--accent); fill: var(--accent); }
+    .star-empty { color: var(--border-color); }
+  </style>
+</head>
+<body class="bg-[var(--bg-primary)] text-[var(--text-primary)]">
+
+  <!-- ======================== NAVIGATION ======================== -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <a href="#" class="font-heading text-2xl font-bold text-accent-gradient tracking-wide">Royal Time</a>
+
+        <!-- Desktop Menu -->
+        <div class="hidden lg:flex items-center gap-8">
+          <a href="#collections" class="text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors text-sm tracking-wide uppercase">Bộ Sưu Tập</a>
+          <a href="#products" class="text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors text-sm tracking-wide uppercase">Sản Phẩm</a>
+          <a href="#solution" class="text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors text-sm tracking-wide uppercase">Cam Kết</a>
+          <a href="#reviews" class="text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors text-sm tracking-wide uppercase">Đánh Giá</a>
+          <a href="#faq" class="text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors text-sm tracking-wide uppercase">Liên Hệ</a>
+        </div>
+
+        <!-- Right Actions -->
+        <div class="flex items-center gap-4">
+          <!-- Theme Toggle -->
+          <button id="themeToggle" class="p-2 rounded-full hover:bg-[var(--bg-muted)] transition-colors" title="Chuyển giao diện">
+            <i data-lucide="sun" class="w-5 h-5 hidden dark:block light:hidden"></i>
+            <i data-lucide="moon" class="w-5 h-5 block dark:hidden light:block"></i>
+          </button>
+          <!-- Search -->
+          <button class="p-2 rounded-full hover:bg-[var(--bg-muted)] transition-colors" title="Tìm kiếm">
+            <i data-lucide="search" class="w-5 h-5"></i>
+          </button>
+          <!-- User -->
+          <button class="p-2 rounded-full hover:bg-[var(--bg-muted)] transition-colors" title="Tài khoản">
+            <i data-lucide="user" class="w-5 h-5"></i>
+          </button>
+          <!-- Cart -->
+          <button id="cartBtn" class="p-2 rounded-full hover:bg-[var(--bg-muted)] transition-colors relative" title="Giỏ hàng">
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span id="cartBadge" class="cart-count hidden">0</span>
+          </button>
+          <!-- CTA -->
+          <a href="#products" class="hidden md:inline-flex items-center gap-2 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--bg-primary)] font-semibold text-sm px-5 py-2.5 rounded-full transition-all duration-200 btn-press hover:scale-95">
+            Mua Ngay
+          </a>
+          <!-- Mobile Hamburger -->
+          <button id="mobileMenuBtn" class="lg:hidden p-2 rounded-full hover:bg-[var(--bg-muted)] transition-colors">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobileMenu" class="mobile-menu lg:hidden">
+        <div class="py-4 space-y-1 border-t border-[var(--border-color)]">
+          <a href="#collections" class="block px-4 py-3 text-[var(--text-secondary)] hover:text-[var(--accent)] hover:bg-[var(--bg-muted)] rounded-lg transition-colors">Bộ Sưu Tập</a>
+          <a href="#products" class="block px-4 py-3 text-[var(--text-secondary)] hover:text-[var(--accent)] hover:bg-[var(--bg-muted)] rounded-lg transition-colors">Sản Phẩm</a>
+          <a href="#solution" class="block px-4 py-3 text-[var(--text-secondary)] hover:text-[var(--accent)] hover:bg-[var(--bg-muted)] rounded-lg transition-colors">Cam Kết</a>
+          <a href="#reviews" class="block px-4 py-3 text-[var(--text-secondary)] hover:text-[var(--accent)] hover:bg-[var(--bg-muted)] rounded-lg transition-colors">Đánh Giá</a>
+          <a href="#faq" class="block px-4 py-3 text-[var(--text-secondary)] hover:text-[var(--accent)] hover:bg-[var(--bg-muted)] rounded-lg transition-colors">Liên Hệ</a>
+          <div class="pt-3 px-4">
+            <a href="#products" class="block text-center bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--bg-primary)] font-semibold text-sm px-5 py-3 rounded-full transition-all duration-200">Mua Ngay</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ======================== HERO ======================== -->
+  <section id="hero" class="min-h-screen flex items-center pt-20 relative overflow-hidden">
+    <!-- Background subtle radial -->
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-[var(--accent)] opacity-[0.03] rounded-full blur-3xl"></div>
+      <div class="absolute bottom-1/4 left-1/4 w-80 h-80 bg-[var(--border-color)] opacity-[0.2] rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- Animated Clock Background — Centered in viewport -->
+    <div class="absolute inset-0 mx-auto my-auto w-[600px] h-[600px] lg:w-[900px] lg:h-[900px] pointer-events-none hidden lg:flex items-center justify-center" aria-hidden="true">
+      <svg viewBox="0 0 400 400" fill="none" class="w-full h-full opacity-[0.04]" style="animation: clock-rotate 60s linear infinite; transform-origin: center center;">
+        <!-- Outer ring -->
+        <circle cx="200" cy="200" r="195" stroke="var(--text-primary)" stroke-width="1"/>
+        <!-- Hour markers -->
+        <line x1="200" y1="10" x2="200" y2="30" stroke="var(--text-primary)" stroke-width="2"/>
+        <line x1="200" y1="370" x2="200" y2="390" stroke="var(--text-primary)" stroke-width="2"/>
+        <line x1="10" y1="200" x2="30" y2="200" stroke="var(--text-primary)" stroke-width="2"/>
+        <line x1="370" y1="200" x2="390" y2="200" stroke="var(--text-primary)" stroke-width="2"/>
+        <line x1="65" y1="65" x2="80" y2="80" stroke="var(--text-primary)" stroke-width="1"/>
+        <line x1="335" y1="65" x2="320" y2="80" stroke="var(--text-primary)" stroke-width="1"/>
+        <line x1="65" y1="335" x2="80" y2="320" stroke="var(--text-primary)" stroke-width="1"/>
+        <line x1="335" y1="335" x2="320" y2="320" stroke="var(--text-primary)" stroke-width="1"/>
+        <!-- Inner rings -->
+        <circle cx="200" cy="200" r="150" stroke="var(--text-primary)" stroke-width="0.5"/>
+        <circle cx="200" cy="200" r="100" stroke="var(--text-primary)" stroke-width="0.5"/>
+        <circle cx="200" cy="200" r="50" stroke="var(--text-primary)" stroke-width="0.5"/>
+        <!-- Hour hand -->
+        <line x1="200" y1="200" x2="200" y2="80" stroke="var(--text-primary)" stroke-width="3" stroke-linecap="round" style="transform-origin: 200px 200px; animation: hour-hand 43200s linear infinite;"/>
+        <!-- Minute hand -->
+        <line x1="200" y1="200" x2="280" y2="200" stroke="var(--text-primary)" stroke-width="2" stroke-linecap="round" style="transform-origin: 200px 200px; animation: minute-hand 3600s linear infinite;"/>
+        <!-- Second hand -->
+        <line x1="200" y1="200" x2="200" y2="50" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round" style="transform-origin: 200px 200px; animation: second-hand 60s linear infinite;"/>
+        <!-- Center dot -->
+        <circle cx="200" cy="200" r="5" fill="var(--text-primary)"/>
+        <circle cx="200" cy="200" r="2" fill="var(--bg-primary)"/>
+      </svg>
+    </div>
+
+    <!-- Falling Roman Numerals -->
+    <div id="romanFalling" class="absolute inset-0 pointer-events-none overflow-hidden z-10" aria-hidden="true"></div>
+
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 w-full relative">
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+        <!-- Left Content -->
+        <div class="text-center lg:text-left z-20">
+          <div class="fade-up">
+            <span class="inline-block text-[var(--text-secondary)] text-sm font-medium tracking-[0.2em] uppercase mb-4 border border-[var(--border-color)] px-4 py-1.5 rounded-full">Đồng hồ nam cao cấp</span>
+          </div>
+          <h1 class="fade-up fade-up-delay-1 font-heading text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-tight mb-6">
+            Khẳng định phong cách<br />với <span class="text-accent-gradient">Royal Time</span>
+          </h1>
+          <p class="fade-up fade-up-delay-2 text-[var(--text-secondary)] text-base lg:text-lg leading-relaxed mb-8 max-w-xl mx-auto lg:mx-0">
+            Khám phá những mẫu đồng hồ nam sang trọng, tinh tế và bền bỉ — phù hợp cho công việc, sự kiện và phong cách hằng ngày.
+          </p>
+          <div class="fade-up fade-up-delay-3 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-12">
+            <a href="#products" class="inline-flex items-center justify-center gap-2 bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--bg-primary)] font-semibold px-8 py-3.5 rounded-full transition-all duration-200 btn-press hover:scale-95">
+              <span>Xem Sản Phẩm</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </a>
+            <a href="#collections" class="inline-flex items-center justify-center gap-2 border border-[var(--border-color)] text-[var(--text-primary)] hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-[var(--bg-primary)] font-semibold px-8 py-3.5 rounded-full transition-all duration-200 btn-press hover:scale-95">
+              <i data-lucide="watch" class="w-4 h-4"></i>
+              Xem Bộ Sưu Tập
+            </a>
+          </div>
+          <!-- Stats -->
+          <div class="fade-up fade-up-delay-4 flex flex-col sm:flex-row gap-6 sm:gap-10 justify-center lg:justify-start">
+            <div class="text-center sm:text-left">
+              <div class="font-heading text-2xl lg:text-3xl font-bold accent-text">
+                <span class="count-up" data-target="100">0</span>+
+              </div>
+              <div class="text-[var(--text-secondary)] text-sm mt-1">Mẫu đồng hồ</div>
+            </div>
+            <div class="w-px bg-[var(--border-color)] hidden sm:block mx-2"></div>
+            <div class="text-center sm:text-left">
+              <div class="font-heading text-2xl lg:text-3xl font-bold accent-text">
+                <span class="count-up" data-target="12">0</span>
+              </div>
+              <div class="text-[var(--text-secondary)] text-sm mt-1">Tháng bảo hành</div>
+            </div>
+            <div class="w-px bg-[var(--border-color)] hidden sm:block mx-2"></div>
+            <div class="text-center sm:text-left">
+              <div class="font-heading text-2xl lg:text-3xl font-bold accent-text">
+                <span class="count-up" data-target="63">0</span>
+              </div>
+              <div class="text-[var(--text-secondary)] text-sm mt-1">Tỉnh thành</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Image — Auto Sliding Carousel -->
+        <div class="flex justify-center lg:justify-end z-20">
+          <div class="fade-up fade-up-delay-2 relative float-anim">
+            <div class="relative w-72 sm:w-80 lg:w-[420px] aspect-square">
+              <!-- Watch image carousel -->
+              <div class="absolute inset-0 rounded-3xl bg-gradient-to-br from-[#1A1A1F] to-[#0D0D10] border border-[var(--border-color)] overflow-hidden shadow-2xl">
+                <div id="heroCarousel" class="relative w-full h-full">
+                  <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=800&q=80" alt="Royal Time Watch 1" class="hero-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-1000" />
+                  <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=800&q=80" alt="Royal Time Watch 2" class="hero-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-1000" style="opacity:0" />
+                  <img src="https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e?w=800&q=80" alt="Royal Time Watch 3" class="hero-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-1000" style="opacity:0" />
+                  <img src="https://images.unsplash.com/photo-1533139502658-0198f920d8e8?w=800&q=80" alt="Royal Time Watch 4" class="hero-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-1000" style="opacity:0" />
+                  <img src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=800&q=80" alt="Royal Time Watch 5" class="hero-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-1000" style="opacity:0" />
+                </div>
+                <!-- Fallback SVG -->
+                <div id="heroFallback" class="absolute inset-0 hidden items-center justify-center">
+                  <svg width="200" height="200" viewBox="0 0 200 200" fill="none"><circle cx="100" cy="100" r="80" stroke="#C7CBD1" stroke-width="3"/><circle cx="100" cy="100" r="60" stroke="#2F3137" stroke-width="1"/><line x1="100" y1="20" x2="100" y2="40" stroke="#C7CBD1" stroke-width="2"/><line x1="100" y1="40" x2="100" y2="58" stroke="#C7CBD1" stroke-width="4" stroke-linecap="round"/><line x1="100" y1="100" x2="145" y2="115" stroke="#C7CBD1" stroke-width="2" stroke-linecap="round"/><circle cx="100" cy="100" r="4" fill="#C7CBD1"/></svg>
+                </div>
+              </div>
+              <!-- Decorative ring -->
+              <div class="absolute -inset-4 border border-[var(--accent)] opacity-10 rounded-3xl -z-10"></div>
+              <!-- Floating badge -->
+              <div class="absolute -bottom-4 -left-4 bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-2xl px-4 py-3 shadow-xl">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="shield-check" class="w-4 h-4 accent-text"></i>
+                  <span class="text-xs text-[var(--text-secondary)]">Bảo hành 12 tháng</span>
+                </div>
+              </div>
+              <!-- Carousel indicators -->
+              <div id="carouselIndicators" class="absolute -bottom-6 left-1/2 -translate-x-1/2 flex gap-2">
+                <span class="carousel-dot w-2 h-2 rounded-full bg-[var(--accent)] opacity-50 transition-all duration-300"></span>
+                <span class="carousel-dot w-2 h-2 rounded-full bg-[var(--border-color)] opacity-50 transition-all duration-300"></span>
+                <span class="carousel-dot w-2 h-2 rounded-full bg-[var(--border-color)] opacity-50 transition-all duration-300"></span>
+                <span class="carousel-dot w-2 h-2 rounded-full bg-[var(--border-color)] opacity-50 transition-all duration-300"></span>
+                <span class="carousel-dot w-2 h-2 rounded-full bg-[var(--border-color)] opacity-50 transition-all duration-300"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== PROBLEM STATEMENT ======================== -->
+  <section class="py-20 lg:py-32">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="text-center mb-16 reveal">
+        <h2 class="font-heading text-3xl lg:text-4xl font-bold mb-4">Bạn đang tìm một chiếc đồng hồ như thế nào?</h2>
+        <p class="text-[var(--text-secondary)] max-w-2xl mx-auto">Chúng tôi hiểu những băn khoăn khi chọn mua đồng hồ cao cấp</p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="reveal bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-2xl p-8 hover:border-[var(--accent)] transition-all duration-300 hover:shadow-[var(--card-shadow-hover)]">
+          <div class="w-12 h-12 rounded-xl bg-[var(--bg-muted)] flex items-center justify-center mb-5">
+            <i data-lucide="sparkles" class="w-6 h-6 text-[var(--accent)]"></i>
+          </div>
+          <h3 class="font-heading text-lg font-semibold mb-2">Đẹp & Chất lượng</h3>
+          <p class="text-[var(--text-secondary)] text-sm leading-relaxed">Muốn đồng hồ đẹp nhưng vẫn đảm bảo chất lượng tốt, bền bỉ theo thời gian</p>
+        </div>
+        <div class="reveal bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-2xl p-8 hover:border-[var(--accent)] transition-all duration-300 hover:shadow-[var(--card-shadow-hover)]" style="transition-delay: 0.1s">
+          <div class="w-12 h-12 rounded-xl bg-[var(--bg-muted)] flex items-center justify-center mb-5">
+            <i data-lucide="badge-check" class="w-6 h-6 text-[var(--accent)]"></i>
+          </div>
+          <h3 class="font-heading text-lg font-semibold mb-2">Đáng tin cậy</h3>
+          <p class="text-[var(--text-secondary)] text-sm leading-relaxed">Lo lắng mua nhầm hàng kém uy tín, không rõ nguồn gốc xuất xứ</p>
+        </div>
+        <div class="reveal bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-2xl p-8 hover:border-[var(--accent)] transition-all duration-300 hover:shadow-[var(--card-shadow-hover)]" style="transition-delay: 0.2s">
+          <div class="w-12 h-12 rounded-xl bg-[var(--bg-muted)] flex items-center justify-center mb-5">
+            <i data-lucide="gift" class="w-6 h-6 text-[var(--accent)]"></i>
+          </div>
+          <h3 class="font-heading text-lg font-semibold mb-2">Quà tặng ý nghĩa</h3>
+          <p class="text-[var(--text-secondary)] text-sm leading-relaxed">Cần một món quà sang trọng, dễ gây ấn tượng cho người nhận</p>
+        </div>
+        <div class="reveal bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-2xl p-8 hover:border-[var(--accent)] transition-all duration-300 hover:shadow-[var(--card-shadow-hover)]" style="transition-delay: 0.3s">
+          <div class="w-12 h-12 rounded-xl bg-[var(--bg-muted)] flex items-center justify-center mb-5">
+            <i data-lucide="compass" class="w-6 h-6 text-[var(--accent)]"></i>
+          </div>
+          <h3 class="font-heading text-lg font-semibold mb-2">Phù hợp phong cách</h3>
+          <p class="text-[var(--text-secondary)] text-sm leading-relaxed">Muốn chọn nhanh mẫu phù hợp với cá nhân, từ công sở đến dạ tiệc</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== SOLUTION ======================== -->
+  <section id="solution" class="py-20 lg:py-32 bg-[var(--bg-secondary)]">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="text-center mb-16 reveal">
+        <h2 class="font-heading text-3xl lg:text-4xl font-bold mb-4">Đồng hồ sang trọng, dễ chọn, đáng tin cậy</h2>
+        <p class="text-[var(--text-secondary)] max-w-3xl mx-auto text-base lg:text-lg leading-relaxed">
+          Royal Time mang đến những mẫu đồng hồ được tuyển chọn kỹ lưỡng, thiết kế tinh tế, phù hợp nhiều phong cách từ công sở, dạ tiệc đến sử dụng hằng ngày.
+        </p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-5 gap-6">
+        <div class="reveal text-center p-6 rounded-2xl hover:bg-[var(--bg-muted)] transition-colors duration-300">
+          <div class="w-14 h-14 rounded-full bg-[var(--bg-muted)] flex items-center justify-center mx-auto mb-4">
+            <i data-lucide="gem" class="w-6 h-6 text-[var(--accent)]"></i>
+          </div>
+          <h3 class="font-heading text-base font-semibold mb-2">Thiết kế cao cấp</h3>
+          <p class="text-[var(--text-secondary)] text-sm leading-relaxed">Kiểu dáng sang trọng, lịch lãm và dễ phối đồ</p>
+        </div>
+        <div class="reveal text-center p-6 rounded-2xl hover:bg-[var(--bg-muted)] transition-colors duration-300" style="transition-delay:0.1s">
+          <div class="w-14 h-14 rounded-full bg-[var(--bg-muted)] flex items-center justify-center mx-auto mb-4">
+            <i data-lucide="package" class="w-6 h-6 text-[var(--accent)]"></i>
+          </div>
+          <h3 class="font-heading text-base font-semibold mb-2">Đóng gói sang trọng</h3>
+          <p class="text-[var(--text-secondary)] text-sm leading-relaxed">Phù hợp làm quà tặng cho đối tác, người thân</p>
+        </div>
+        <div class="reveal text-center p-6 rounded-2xl hover:bg-[var(--bg-muted)] transition-colors duration-300" style="transition-delay:0.2s">
+          <div class="w-14 h-14 rounded-full bg-[var(--bg-muted)] flex items-center justify-center mx-auto mb-4">
+            <i data-lucide="tag" class="w-6 h-6 text-[var(--accent)]"></i>
+          </div>
+          <h3 class="font-heading text-base font-semibold mb-2">Giá tốt</h3>
+          <p class="text-[var(--text-secondary)] text-sm leading-relaxed">Nhiều phân khúc, dễ chọn theo ngân sách</p>
+        </div>
+        <div class="reveal text-center p-6 rounded-2xl hover:bg-[var(--bg-muted)] transition-colors duration-300" style="transition-delay:0.3s">
+          <div class="w-14 h-14 rounded-full bg-[var(--bg-muted)] flex items-center justify-center mx-auto mb-4">
+            <i data-lucide="truck" class="w-6 h-6 text-[var(--accent)]"></i>
+          </div>
+          <h3 class="font-heading text-base font-semibold mb-2">Giao hàng nhanh</h3>
+          <p class="text-[var(--text-secondary)] text-sm leading-relaxed">Hỗ trợ giao hàng toàn quốc, đóng gói cẩn thận</p>
+        </div>
+        <div class="reveal text-center p-6 rounded-2xl hover:bg-[var(--bg-muted)] transition-colors duration-300" style="transition-delay:0.4s">
+          <div class="w-14 h-14 rounded-full bg-[var(--bg-muted)] flex items-center justify-center mx-auto mb-4">
+            <i data-lucide="headphones" class="w-6 h-6 text-[var(--accent)]"></i>
+          </div>
+          <h3 class="font-heading text-base font-semibold mb-2">Tư vấn tận tâm</h3>
+          <p class="text-[var(--text-secondary)] text-sm leading-relaxed">Hỗ trợ chọn mẫu theo cổ tay và phong cách</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== COLLECTIONS ======================== -->
+  <section id="collections" class="py-20 lg:py-32">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="text-center mb-16 reveal">
+        <h2 class="font-heading text-3xl lg:text-4xl font-bold mb-4">Chọn đồng hồ theo phong cách của bạn</h2>
+        <p class="text-[var(--text-secondary)] max-w-2xl mx-auto">Mỗi bộ sưu tập được thiết kế riêng cho từng phong cách sống và cá tính</p>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Classic Office -->
+        <div class="reveal collection-card group relative rounded-2xl overflow-hidden aspect-[3/4] cursor-pointer border border-[var(--border-color)] hover:border-[var(--accent)] transition-all duration-300">
+          <img src="https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600&q=80" alt="Classic Office" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://picsum.photos/seed/classic/600/800'" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-6">
+            <span class="text-[var(--accent)] text-xs uppercase tracking-widest">Bộ sưu tập</span>
+            <h3 class="font-heading text-xl font-bold mt-1 mb-2">Classic Office</h3>
+            <p class="text-gray-300 text-sm leading-relaxed">Dành cho người đi làm, thích phong cách lịch sự và tinh tế</p>
+          </div>
+        </div>
+        <!-- Sport Active -->
+        <div class="reveal collection-card group relative rounded-2xl overflow-hidden aspect-[3/4] cursor-pointer border border-[var(--border-color)] hover:border-[var(--accent)] transition-all duration-300" style="transition-delay:0.1s">
+          <img src="https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=600&q=80" alt="Sport Active" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://picsum.photos/seed/sport/600/800'" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-6">
+            <span class="text-[var(--accent)] text-xs uppercase tracking-widest">Bộ sưu tập</span>
+            <h3 class="font-heading text-xl font-bold mt-1 mb-2">Sport Active</h3>
+            <p class="text-gray-300 text-sm leading-relaxed">Dành cho người năng động, thích kiểu dáng mạnh mẽ</p>
+          </div>
+        </div>
+        <!-- Luxury Premium -->
+        <div class="reveal collection-card group relative rounded-2xl overflow-hidden aspect-[3/4] cursor-pointer border border-[var(--border-color)] hover:border-[var(--accent)] transition-all duration-300" style="transition-delay:0.2s">
+          <img src="https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e?w=600&q=80" alt="Luxury Premium" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://picsum.photos/seed/luxury/600/800'" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-6">
+            <span class="text-[var(--accent)] text-xs uppercase tracking-widest">Bộ sưu tập</span>
+            <h3 class="font-heading text-xl font-bold mt-1 mb-2">Luxury Premium</h3>
+            <p class="text-gray-300 text-sm leading-relaxed">Dành cho người muốn tạo dấu ấn sang trọng trong sự kiện</p>
+          </div>
+        </div>
+        <!-- Gift Collection -->
+        <div class="reveal collection-card group relative rounded-2xl overflow-hidden aspect-[3/4] cursor-pointer border border-[var(--border-color)] hover:border-[var(--accent)] transition-all duration-300" style="transition-delay:0.3s">
+          <img src="https://images.unsplash.com/photo-1509941943102-10c232fc06e0?w=600&q=80" alt="Gift Collection" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="this.src='https://picsum.photos/seed/gift/600/800'" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-6">
+            <span class="text-[var(--accent)] text-xs uppercase tracking-widest">Bộ sưu tập</span>
+            <h3 class="font-heading text-xl font-bold mt-1 mb-2">Gift Collection</h3>
+            <p class="text-gray-300 text-sm leading-relaxed">Dành cho quà tặng sinh nhật, kỷ niệm, đối tác hoặc người thân</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== FEATURED PRODUCTS ======================== -->
+  <section id="products" class="py-20 lg:py-32 bg-[var(--bg-secondary)]">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="text-center mb-10 reveal">
+        <h2 class="font-heading text-3xl lg:text-4xl font-bold mb-4">Sản Phẩm Nổi Bật</h2>
+        <p class="text-[var(--text-secondary)] max-w-2xl mx-auto">Những mẫu đồng hồ được khách hàng lựa chọn nhiều nhất</p>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="flex flex-wrap justify-center gap-3 mb-12 reveal">
+        <button class="filter-tab active px-5 py-2 border border-[var(--border-color)] rounded-full text-sm font-medium transition-all duration-200 text-[var(--text-secondary)]" data-filter="all">Tất cả</button>
+        <button class="filter-tab px-5 py-2 border border-[var(--border-color)] rounded-full text-sm font-medium transition-all duration-200 text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--text-primary)]" data-filter="classic">Classic</button>
+        <button class="filter-tab px-5 py-2 border border-[var(--border-color)] rounded-full text-sm font-medium transition-all duration-200 text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--text-primary)]" data-filter="sport">Sport</button>
+        <button class="filter-tab px-5 py-2 border border-[var(--border-color)] rounded-full text-sm font-medium transition-all duration-200 text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--text-primary)]" data-filter="luxury">Luxury</button>
+        <button class="filter-tab px-5 py-2 border border-[var(--border-color)] rounded-full text-sm font-medium transition-all duration-200 text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--text-primary)]" data-filter="minimal">Minimal</button>
+      </div>
+
+      <!-- Product Grid -->
+      <div id="productGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Products will be rendered by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== SOCIAL PROOF ======================== -->
+  <section id="reviews" class="py-20 lg:py-32">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="text-center mb-16 reveal">
+        <h2 class="font-heading text-3xl lg:text-4xl font-bold mb-4">Được tin chọn bởi người yêu đồng hồ</h2>
+      </div>
+
+      <!-- Featured Quote -->
+      <div class="reveal max-w-3xl mx-auto text-center mb-16 relative">
+        <div class="absolute -top-8 left-1/2 -translate-x-1/2 text-[80px] text-[var(--accent)] opacity-20 font-heading leading-none select-none">"</div>
+        <blockquote class="font-heading text-xl lg:text-2xl font-medium leading-relaxed italic px-8">
+          Một chiếc đồng hồ tốt không chỉ để xem giờ, mà còn thể hiện gu thẩm mỹ và sự chỉn chu của người đeo.
+        </blockquote>
+        <div class="mt-6 flex items-center justify-center gap-3">
+          <i data-lucide="star" class="w-4 h-4 star-filled"></i>
+          <i data-lucide="star" class="w-4 h-4 star-filled"></i>
+          <i data-lucide="star" class="w-4 h-4 star-filled"></i>
+          <i data-lucide="star" class="w-4 h-4 star-filled"></i>
+          <i data-lucide="star" class="w-4 h-4 star-filled"></i>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="reveal flex flex-col sm:flex-row justify-center items-center gap-8 sm:gap-16 mb-16">
+        <div class="text-center">
+          <div class="font-heading text-4xl lg:text-5xl font-bold accent-text">
+            <span class="count-up" data-target="98">0</span>%
+          </div>
+          <div class="text-[var(--text-secondary)] text-sm mt-2">Khách hàng hài lòng</div>
+        </div>
+        <div class="w-px h-16 bg-[var(--border-color)] hidden sm:block"></div>
+        <div class="text-center">
+          <div class="font-heading text-4xl lg:text-5xl font-bold accent-text">
+            <span class="count-up" data-target="1200">0</span>+
+          </div>
+          <div class="text-[var(--text-secondary)] text-sm mt-2">Đơn hàng đã giao</div>
+        </div>
+      </div>
+
+      <!-- Reviews -->
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="reveal bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-2xl p-8 hover:border-[var(--accent)] transition-all duration-300">
+          <div class="flex items-center gap-1 mb-4">
+            <i data-lucide="star" class="w-4 h-4 star-filled"></i>
+            <i data-lucide="star" class="w-4 h-4 star-filled"></i>
+            <i data-lucide="star" class="w-4 h-4 star-filled"></i>
+            <i data-lucide="star" class="w-4 h-4 star-filled"></i>
+            <i data-lucide="star" class="w-4 h-4 star-filled"></i>
+          </div>
+          <p class="text-[var(--text-secondary)] text-sm leading-relaxed mb-6">"Đồng hồ rất đẹp, đóng hộp sang, giao nhanh. Mua làm quà rất hợp."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-[var(--bg-muted)] border border-[var(--border-color)] flex items-center justify-center text-[var(--text-primary)] font-bold text-sm">MA</div>
+            <div>
+              <div class="font-medium text-sm">Minh Anh</div>
+              <div class="text-[var(--text-secondary)] text-xs">Khách hàng</div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-2xl p-8 hover:border-[var(--accent)] transition-all duration-300" style="transition-delay:0.1s">
+          <div class="flex items-center gap-1 mb-4">
+            <i data-lucide="star" class="w-4 h-4 star-filled"></i>
+            <i data-lucide="star" class="w-4 h-4 star-filled"></i>
+            <i data-lucide="star" class="w-4 h-4 star-filled"></i>
+            <i data-lucide="star" class="w-4 h-4 star-filled"></i>
+            <i data-lucide="star" class="w-4 h-4 star-filled"></i>
+          </div>
+          <p class="text-[var(--text-secondary)] text-sm leading-relaxed mb-6">"Tư vấn mẫu rất hợp với cổ tay. Đeo đi làm nhìn lịch sự hơn hẳn."</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-[var(--bg-muted)] border border-[var(--border-color)] flex items-center justify-center text-[var(--text-primary)] font-bold text-sm">QH</div>
+            <div>
+              <div class="font-medium text-sm">Quốc Huy</div>
+              <div class="text-[var(--text-secondary)] text-xs">Khách hàng</div>
+            </div>
+          </div>
+        </div>
+        <div class="reveal bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-2xl p-8 hover:border-[var(--accent)] transition-all duration-300" style="transition-delay:0.2s">
+          <div class="flex items-center gap-1 mb-4">
+            <i data-lucide="star" class="w-4 h-4 star-filled"></i>
+            <i data-lucide="star" class="w-4 h-4 star-filled"></i>
+            <i data-lucide="star" class="w-4 h-4 star-filled"></i>
+            <i data-lucide="star" class="w-4 h-4 star-filled"></i>
+            <i data-lucide="star" class="w-4 h-4 star-filled"></i>
+          </div>
+          <p class="text-[var(--text-secondary)] text-sm leading-relaxed mb-6">"Giá tốt, thiết kế đẹp, shop hỗ trợ nhanh. Rất hài lòng với Royal Time!"</p>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-[var(--bg-muted)] border border-[var(--border-color)] flex items-center justify-center text-[var(--text-primary)] font-bold text-sm">HN</div>
+            <div>
+              <div class="font-medium text-sm">Hoàng Nam</div>
+              <div class="text-[var(--text-secondary)] text-xs">Khách hàng</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== CTA SECTION ======================== -->
+  <section class="py-20 lg:py-32 bg-[var(--bg-secondary)] relative overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none">
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[var(--accent)] opacity-[0.04] rounded-full blur-3xl"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 relative">
+      <div class="max-w-2xl mx-auto text-center">
+        <div class="reveal">
+          <span class="inline-block text-[var(--text-secondary)] text-sm font-medium tracking-[0.2em] uppercase mb-4 border border-[var(--border-color)] px-4 py-1.5 rounded-full">Tư vấn miễn phí</span>
+        </div>
+        <h2 class="reveal font-heading text-3xl lg:text-4xl font-bold mb-4">Sẵn sàng chọn chiếc đồng hồ của bạn?</h2>
+        <p class="reveal text-[var(--text-secondary)] mb-10 leading-relaxed">
+          Để lại thông tin, Royal Time sẽ tư vấn mẫu phù hợp với ngân sách và phong cách của bạn.
+        </p>
+
+        <!-- Form -->
+        <form id="ctaForm" class="reveal bg-[var(--bg-primary)] border border-[var(--border-color)] rounded-2xl p-8 text-left">
+          <div class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium mb-2">Họ và tên</label>
+              <input type="text" placeholder="Nhập họ và tên của bạn" required class="w-full bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[var(--accent)] transition-colors placeholder:text-[var(--text-secondary)]" />
+            </div>
+            <div>
+              <label class="block text-sm font-medium mb-2">Email hoặc Số điện thoại</label>
+              <input type="text" placeholder="Nhập email hoặc số điện thoại" required class="w-full bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-[var(--accent)] transition-colors placeholder:text-[var(--text-secondary)]" />
+            </div>
+            <button type="submit" class="w-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--bg-primary)] font-semibold py-3.5 rounded-xl transition-all duration-200 btn-press hover:scale-[0.98] flex items-center justify-center gap-2">
+              <span>Nhận Tư Vấn</span>
+              <i data-lucide="arrow-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+          <p class="text-center text-[var(--text-secondary)] text-xs mt-4">Cam kết bảo mật thông tin. Không spam.</p>
+        </form>
+
+        <div class="reveal mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <a href="tel:02363779779" class="inline-flex items-center gap-2 text-[var(--text-secondary)] hover:text-[var(--accent)] transition-colors text-sm">
+            <i data-lucide="phone" class="w-4 h-4"></i>
+            0236.3.779.779
+          </a>
+          <span class="hidden sm:block text-[var(--border-color)]">|</span>
+          <a href="#" class="inline-flex items-center gap-2 border border-[var(--border-color)] hover:border-[var(--accent)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] px-5 py-2.5 rounded-full text-sm transition-all duration-200 btn-press">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            Liên Hệ Hỗ Trợ
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================== FAQ ======================== -->
+  <section id="faq" class="py-20 lg:py-32">
+    <div class="max-w-3xl mx-auto px-6 lg:px-8">
+      <div class="text-center mb-12 reveal">
+        <h2 class="font-heading text-3xl lg:text-4xl font-bold mb-4">Câu Hỏi Thường Gặp</h2>
+        <p class="text-[var(--text-secondary)]">Giải đáp những thắc mắc phổ biến về sản phẩm và dịch vụ</p>
+      </div>
+      <div class="reveal space-y-3" id="faqContainer">
+    </div>
+  </section>
+
+  <!-- ======================== FOOTER ======================== -->
+  <footer class="py-16 border-t border-[var(--border-color)]">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+        <!-- Brand -->
+        <div>
+          <a href="#" class="font-heading text-2xl font-bold text-accent-gradient tracking-wide mb-4 block">Royal Time</a>
+          <p class="text-[var(--text-secondary)] text-sm leading-relaxed mb-6">
+            Cửa hàng đồng hồ nam cao cấp, phong cách sang trọng, tinh tế và hiện đại.
+          </p>
+          <div class="flex items-center gap-3">
+            <!-- Facebook -->
+            <a href="#" class="w-9 h-9 rounded-full bg-[var(--bg-secondary)] border border-[var(--border-color)] flex items-center justify-center hover:border-[var(--accent)] transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <!-- Instagram -->
+            <a href="#" class="w-9 h-9 rounded-full bg-[var(--bg-secondary)] border border-[var(--border-color)] flex items-center justify-center hover:border-[var(--accent)] transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <!-- YouTube -->
+            <a href="#" class="w-9 h-9 rounded-full bg-[var(--bg-secondary)] border border-[var(--border-color)] flex items-center justify-center hover:border-[var(--accent)] transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.54C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.96A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="var(--bg-secondary)"/></svg>
+            </a>
+            <!-- LinkedIn -->
+            <a href="#" class="w-9 h-9 rounded-full bg-[var(--bg-secondary)] border border-[var(--border-color)] flex items-center justify-center hover:border-[var(--accent)] transition-colors">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+          </div>
+        </div>
+        <!-- Quick Links -->
+        <div>
+          <h3 class="font-heading font-semibold mb-4">Điều hướng</h3>
+          <ul class="space-y-2.5">
+            <li><a href="#collections" class="text-[var(--text-secondary)] hover:text-[var(--text-primary)] text-sm transition-colors">Bộ Sưu Tập</a></li>
+            <li><a href="#products" class="text-[var(--text-secondary)] hover:text-[var(--text-primary)] text-sm transition-colors">Sản Phẩm</a></li>
+            <li><a href="#reviews" class="text-[var(--text-secondary)] hover:text-[var(--text-primary)] text-sm transition-colors">Đánh Giá</a></li>
+            <li><a href="#faq" class="text-[var(--text-secondary)] hover:text-[var(--text-primary)] text-sm transition-colors">Câu Hỏi Thường Gặp</a></li>
+          </ul>
+        </div>
+        <!-- Contact -->
+        <div>
+          <h3 class="font-heading font-semibold mb-4">Liên hệ</h3>
+          <ul class="space-y-2.5">
+            <li class="flex items-start gap-2 text-[var(--text-secondary)] text-sm">
+              <i data-lucide="map-pin" class="w-4 h-4 mt-0.5 flex-shrink-0 text-[var(--accent)]"></i>
+              24 Lê Thánh Tôn, Đà Nẵng
+            </li>
+            <li class="flex items-center gap-2 text-[var(--text-secondary)] text-sm">
+              <i data-lucide="phone" class="w-4 h-4 flex-shrink-0 text-[var(--accent)]"></i>
+              <a href="tel:02363779779" class="hover:text-[var(--text-primary)] transition-colors">0236.3.779.779</a>
+            </li>
+            <li class="flex items-center gap-2 text-[var(--text-secondary)] text-sm">
+              <i data-lucide="mail" class="w-4 h-4 flex-shrink-0 text-[var(--accent)]"></i>
+              <a href="mailto:contact@royaltime.vn" class="hover:text-[var(--text-primary)] transition-colors">contact@royaltime.vn</a>
+            </li>
+          </ul>
+        </div>
+        <!-- Newsletter -->
+        <div>
+          <h3 class="font-heading font-semibold mb-4">Nhận ưu đãi</h3>
+          <p class="text-[var(--text-secondary)] text-sm leading-relaxed mb-4">Nhận thông tin mẫu mới và ưu đãi đồng hồ miễn phí</p>
+          <form class="flex gap-2" onsubmit="event.preventDefault(); this.querySelector('input').value=''; alert('Cảm ơn bạn! Đã đăng ký nhận ưu đãi.');">
+            <input type="email" placeholder="Email của bạn" required class="flex-1 bg-[var(--bg-secondary)] border border-[var(--border-color)] rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-[var(--accent)] transition-colors placeholder:text-[var(--text-secondary)] min-w-0" />
+            <button type="submit" class="bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--bg-primary)] font-semibold px-4 py-2.5 rounded-xl transition-all duration-200 btn-press flex-shrink-0">
+              <i data-lucide="send" class="w-4 h-4"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+      <div class="border-t border-[var(--border-color)] pt-8 text-center">
+        <p class="text-[var(--text-secondary)] text-sm">Copyright &copy; 2026 Royal Time. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================== CART DRAWER ======================== -->
+  <div id="cartBackdrop" class="modal-backdrop fixed inset-0 bg-black/60 backdrop-blur-sm z-[100]" onclick="closeCart()"></div>
+  <div id="cartDrawer" class="drawer fixed top-0 right-0 bottom-0 w-full max-w-md bg-[var(--bg-secondary)] z-[101] flex flex-col shadow-2xl">
+    <!-- Cart Header -->
+    <div class="flex items-center justify-between p-6 border-b border-[var(--border-color)]">
+      <h3 class="font-heading text-xl font-bold">Giỏ Hàng</h3>
+      <button onclick="closeCart()" class="p-2 hover:bg-[var(--bg-muted)] rounded-full transition-colors">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+    <!-- Cart Items -->
+    <div id="cartItems" class="flex-1 overflow-y-auto p-6">
+      <div id="cartEmpty" class="flex flex-col items-center justify-center h-full text-center">
+        <i data-lucide="shopping-bag" class="w-16 h-16 text-[var(--border-color)] mb-4"></i>
+        <p class="text-[var(--text-secondary)]">Giỏ hàng trống</p>
+        <a href="#products" onclick="closeCart()" class="mt-4 text-[var(--accent)] text-sm hover:underline">Xem sản phẩm</a>
+      </div>
+      <div id="cartList" class="space-y-4 hidden"></div>
+    </div>
+    <!-- Cart Footer -->
+    <div id="cartFooter" class="hidden border-t border-[var(--border-color)] p-6 space-y-4">
+      <div class="flex justify-between items-center">
+        <span class="text-[var(--text-secondary)]">Tổng cộng</span>
+        <span id="cartTotal" class="font-heading text-xl font-bold text-[var(--accent)]">0đ</span>
+      </div>
+      <button class="w-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--bg-primary)] font-semibold py-3.5 rounded-xl transition-all duration-200 btn-press">
+        Thanh Toán
+      </button>
+    </div>
+  </div>
+
+  <!-- ======================== PRODUCT MODAL ======================== -->
+  <div id="productModal" class="modal-backdrop fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
+    <div class="modal-card bg-[var(--bg-secondary)] rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto border border-[var(--border-color)] shadow-2xl">
+      <div id="modalContent">
+        <!-- Content injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================== JAVASCRIPT ======================== -->
+  <script>
+    // Initialize Lucide icons
+    lucide.createIcons();
+
+    // ==================== PRODUCT DATA ====================
+    const products = [
+      {
+        id: 1, name: 'RT Classic Leather', line: 'Classic Office', price: 2490000,
+        rating: 5, reviews: 47, collection: 'classic',
+        img: 'https://images.unsplash.com/photo-1524592094714-0f0654e20314?w=600&q=80',
+        desc: 'Thiết kế classic với dây da cao cấp, mặt số trắng thanh lịch. Phù hợp cho phong cách công sở và các buổi tiệc.'
+      },
+      {
+        id: 2, name: 'RT Royal Steel', line: 'Luxury Premium', price: 4850000,
+        rating: 5, reviews: 32, collection: 'luxury',
+        img: 'https://images.unsplash.com/photo-1587836374828-4dbafa94cf0e?w=600&q=80',
+        desc: 'Mẫu đồng hồ sang trọng với viền bạc, mặt số đen nam tính. Điểm nhấn hoàn hảo cho những dịp đặc biệt.'
+      },
+      {
+        id: 3, name: 'RT Chrono Sport', line: 'Sport Active', price: 3290000,
+        rating: 4, reviews: 58, collection: 'sport',
+        img: 'https://images.unsplash.com/photo-1547996160-81dfa63595aa?w=600&q=80',
+        desc: 'Đồng hồ thể thao với chronograph chính xác, chống nước 10ATM. Thiết kế mạnh mẽ cho người năng động.'
+      },
+      {
+        id: 4, name: 'RT Minimal Black', line: 'Minimal', price: 1990000,
+        rating: 5, reviews: 73, collection: 'minimal',
+        img: 'https://images.unsplash.com/photo-1523170335258-f5ed11844a49?w=600&q=80',
+        desc: 'Phong cách tối giản với mặt số đen tuyền, không có số. Thời thượng và dễ phối với mọi trang phục.'
+      },
+      {
+        id: 5, name: 'RT Executive Blue', line: 'Classic Office', price: 2790000,
+        rating: 5, reviews: 29, collection: 'classic',
+        img: 'https://images.unsplash.com/photo-1533139502658-0198f920d8e8?w=600&q=80',
+        desc: 'Mặt số xanh navy sang trọng, dây da nâu. Tôn lên vẻ lịch lãm của người đàn ông hiện đại.'
+      },
+      {
+        id: 6, name: 'RT Navy Steel', line: 'Luxury Premium', price: 3950000,
+        rating: 5, reviews: 21, collection: 'luxury',
+        img: 'https://images.unsplash.com/photo-1509941943102-10c232fc06e0?w=600&q=80',
+        desc: 'Thiết kế với thép không gỉ cao cấp, mặt số xanh đậm. Kết hợp hoàn hảo giữa thể thao và lịch sự.'
+      },
+      {
+        id: 7, name: 'RT Speed Pro', line: 'Sport Active', price: 3650000,
+        rating: 4, reviews: 44, collection: 'sport',
+        img: 'https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?w=600&q=80',
+        desc: 'Đồng hồ chronograph với tính năng đo thời gian, thiết kế thể thao năng động. Phong cách của người dẫn đầu.'
+      },
+      {
+        id: 8, name: 'RT Pure White', line: 'Minimal', price: 2190000,
+        rating: 5, reviews: 36, collection: 'minimal',
+        img: 'https://images.unsplash.com/photo-1526045431048-f857369baa09?w=600&q=80',
+        desc: 'Mặt số trắng minimal, kim đồng hồ mảnh mai. Tinh tế trong từng chi tiết, phù hợp phong cách tối giản.'
+      }
+    ];
+
+    const faqData = [
+      {
+        q: 'Đồng hồ có được bảo hành không?',
+        a: 'Có. Sản phẩm được hỗ trợ bảo hành theo chính sách của cửa hàng, tùy từng dòng đồng hồ cụ thể.'
+      },
+      {
+        q: 'Tôi không biết chọn size mặt đồng hồ thì sao?',
+        a: 'Bạn có thể gửi số đo cổ tay hoặc phong cách mong muốn, đội ngũ tư vấn sẽ gợi ý mẫu phù hợp.'
+      },
+      {
+        q: 'Có giao hàng toàn quốc không?',
+        a: 'Có. Royal Time hỗ trợ giao hàng toàn quốc, sản phẩm được đóng gói cẩn thận trước khi gửi.'
+      },
+      {
+        q: 'Tôi mua làm quà có hộp không?',
+        a: 'Có. Các mẫu đồng hồ được đóng hộp chỉn chu, phù hợp để làm quà tặng sinh nhật, kỷ niệm hoặc quà cho đối tác.'
+      },
+      {
+        q: 'Có đổi trả nếu sản phẩm lỗi không?',
+        a: 'Có hỗ trợ đổi trả theo điều kiện chính sách của cửa hàng nếu sản phẩm lỗi do nhà sản xuất hoặc lỗi trong quá trình giao nhận.'
+      },
+      {
+        q: 'Có ưu đãi cho khách hàng mới không?',
+        a: 'Có. Bạn có thể để lại thông tin để nhận tư vấn và cập nhật các chương trình ưu đãi mới nhất.'
+      }
+    ];
+
+    // ==================== CART STATE ====================
+    let cart = [];
+
+    function addToCart(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      updateCartUI();
+      openCart();
+      lucide.createIcons();
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter(item => item.id !== productId);
+      updateCartUI();
+      lucide.createIcons();
+    }
+
+    function changeQty(productId, delta) {
+      const item = cart.find(i => i.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        removeFromCart(productId);
+        return;
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const badge = document.getElementById('cartBadge');
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      if (totalItems > 0) {
+        badge.classList.remove('hidden');
+        badge.textContent = totalItems;
+      } else {
+        badge.classList.add('hidden');
+      }
+
+      const emptyEl = document.getElementById('cartEmpty');
+      const listEl = document.getElementById('cartList');
+      const footerEl = document.getElementById('cartFooter');
+
+      if (cart.length === 0) {
+        emptyEl.classList.remove('hidden');
+        listEl.classList.add('hidden');
+        footerEl.classList.add('hidden');
+      } else {
+        emptyEl.classList.add('hidden');
+        listEl.classList.remove('hidden');
+        footerEl.classList.remove('hidden');
+
+        listEl.innerHTML = cart.map(item => `
+          <div class="flex gap-4 p-4 bg-[var(--bg-primary)] rounded-xl border border-[var(--border-color)]">
+            <img src="${item.img}" alt="${item.name}" class="w-20 h-20 rounded-lg object-cover flex-shrink-0" onerror="this.src='https://picsum.photos/seed/${item.id}/200/200'" />
+            <div class="flex-1 min-w-0">
+              <h4 class="font-medium text-sm truncate">${item.name}</h4>
+              <p class="text-[var(--accent)] text-sm font-semibold">${formatPrice(item.price)}</p>
+              <div class="flex items-center gap-3 mt-2">
+                <button onclick="changeQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-[var(--bg-muted)] flex items-center justify-center hover:bg-[var(--border-color)] transition-colors">
+                  <i data-lucide="minus" class="w-3 h-3"></i>
+                </button>
+                <span class="text-sm font-medium">${item.qty}</span>
+                <button onclick="changeQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-[var(--bg-muted)] flex items-center justify-center hover:bg-[var(--border-color)] transition-colors">
+                  <i data-lucide="plus" class="w-3 h-3"></i>
+                </button>
+              </div>
+            </div>
+            <button onclick="removeFromCart(${item.id})" class="p-1 text-[var(--text-secondary)] hover:text-red-400 transition-colors self-start">
+              <i data-lucide="trash-2" class="w-4 h-4"></i>
+            </button>
+          </div>
+        `).join('');
+
+        const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+        document.getElementById('cartTotal').textContent = formatPrice(total);
+      }
+    }
+
+    function formatPrice(num) {
+      return new Intl.NumberFormat('vi-VN').format(num) + 'đ';
+    }
+
+    function openCart() {
+      document.getElementById('cartBackdrop').classList.add('show');
+      document.getElementById('cartDrawer').classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeCart() {
+      document.getElementById('cartBackdrop').classList.remove('show');
+      document.getElementById('cartDrawer').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // ==================== PRODUCT MODAL ====================
+    function openProductModal(productId) {
+      const product = products.find(p => p.id === productId);
+      if (!product) return;
+      const modal = document.getElementById('productModal');
+      const content = document.getElementById('modalContent');
+      const stars = Array(5).fill('').map((_, i) =>
+        `<i data-lucide="star" class="w-4 h-4 ${i < product.rating ? 'star-filled' : 'star-empty'}"></i>`
+      ).join('');
+      content.innerHTML = `
+        <div class="relative">
+          <button onclick="closeProductModal()" class="absolute top-4 right-4 z-10 p-2 bg-[var(--bg-primary)] hover:bg-[var(--bg-muted)] rounded-full transition-colors">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+          <div class="aspect-square bg-[var(--bg-primary)] overflow-hidden rounded-t-2xl">
+            <img src="${product.img}" alt="${product.name}" class="w-full h-full object-cover" onerror="this.src='https://picsum.photos/seed/${product.id}/800/800'" />
+          </div>
+          <div class="p-8">
+            <span class="text-[var(--accent)] text-xs uppercase tracking-widest">${product.line}</span>
+            <h3 class="font-heading text-2xl font-bold mt-2 mb-1">${product.name}</h3>
+            <div class="flex items-center gap-2 mb-4">${stars}<span class="text-[var(--text-secondary)] text-xs">(${product.reviews} đánh giá)</span></div>
+            <p class="text-[var(--text-secondary)] text-sm leading-relaxed mb-6">${product.desc}</p>
+            <div class="flex items-center justify-between mb-6">
+              <span class="font-heading text-2xl font-bold text-[var(--accent)]">${formatPrice(product.price)}</span>
+              <div class="flex gap-2">
+                <button class="px-4 py-2 border border-[var(--border-color)] rounded-xl text-sm hover:border-[var(--accent)] hover:text-[var(--text-primary)] transition-colors">
+                  <i data-lucide="heart" class="w-4 h-4 inline"></i>
+                </button>
+              </div>
+            </div>
+            <button onclick="addToCart(${product.id}); closeProductModal();" class="w-full bg-[var(--accent)] hover:bg-[var(--accent-hover)] text-[var(--bg-primary)] font-semibold py-3.5 rounded-xl transition-all duration-200 btn-press flex items-center justify-center gap-2">
+              <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+              Thêm vào giỏ
+            </button>
+          </div>
+        </div>
+      `;
+      modal.classList.add('show');
+      document.body.style.overflow = 'hidden';
+      lucide.createIcons();
+    }
+
+    function closeProductModal() {
+      document.getElementById('productModal').classList.remove('show');
+      document.body.style.overflow = '';
+    }
+
+    // ==================== RENDER PRODUCTS ====================
+    let activeFilter = 'all';
+
+    function renderProducts(filter = 'all') {
+      const grid = document.getElementById('productGrid');
+      const filtered = filter === 'all' ? products : products.filter(p => p.collection === filter);
+      grid.innerHTML = filtered.map((p, i) => `
+        <div class="product-card reveal bg-[var(--bg-primary)] border border-[var(--border-color)] rounded-2xl overflow-hidden" style="transition-delay: ${i * 0.05}s">
+          <div class="relative aspect-square overflow-hidden bg-[var(--bg-muted)] cursor-pointer" onclick="openProductModal(${p.id})">
+            <img src="${p.img}" alt="${p.name}" class="product-img w-full h-full object-cover" onerror="this.src='https://picsum.photos/seed/${p.id}/400/400'" />
+            <div class="absolute inset-0 bg-black/0 hover:bg-black/20 transition-colors duration-300 flex items-center justify-center opacity-0 hover:opacity-100">
+              <button class="bg-white/90 text-black font-medium text-xs px-4 py-2 rounded-full">Xem chi tiết</button>
+            </div>
+          </div>
+          <div class="p-5">
+            <span class="text-[var(--accent)] text-xs uppercase tracking-wider">${p.line}</span>
+            <h3 class="font-heading text-lg font-semibold mt-1 mb-1 cursor-pointer hover:text-[var(--text-primary)] transition-colors" onclick="openProductModal(${p.id})">${p.name}</h3>
+            <div class="flex items-center gap-1 mb-3">
+              ${Array(5).fill('').map((_, i) => `<i data-lucide="star" class="w-3 h-3 ${i < p.rating ? 'star-filled' : 'star-empty'}"></i>`).join('')}
+              <span class="text-[var(--text-secondary)] text-xs ml-1">(${p.reviews})</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-heading text-lg font-bold text-[var(--accent)]">${formatPrice(p.price)}</span>
+              <button onclick="addToCart(${p.id})" class="p-2 bg-[var(--bg-secondary)] hover:bg-[var(--accent)] hover:text-black border border-[var(--border-color)] rounded-xl transition-all duration-200 btn-press" title="Thêm vào giỏ">
+                <i data-lucide="plus" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+      // Re-observe new elements
+      observeRevealElements();
+    }
+
+    // Filter tabs
+    document.querySelectorAll('.filter-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        activeFilter = tab.dataset.filter;
+        renderProducts(activeFilter);
+      });
+    });
+
+    // ==================== RENDER FAQ ====================
+    function renderFAQ() {
+      const container = document.getElementById('faqContainer');
+      container.innerHTML = faqData.map((item, i) => `
+        <div class="faq-item border border-[var(--border-color)] rounded-xl overflow-hidden hover:border-[var(--accent)] transition-colors">
+          <button class="faq-trigger w-full flex items-center justify-between p-6 text-left" onclick="toggleFAQ(this)">
+            <span class="font-medium pr-4">${item.q}</span>
+            <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-[var(--accent)] flex-shrink-0"></i>
+          </button>
+          <div class="faq-answer">
+            <p class="px-6 pb-6 text-[var(--text-secondary)] text-sm leading-relaxed">${item.a}</p>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function toggleFAQ(btn) {
+      const item = btn.closest('.faq-item');
+      const isOpen = item.classList.contains('open');
+      // Close all
+      document.querySelectorAll('.faq-item').forEach(el => el.classList.remove('open'));
+      // Toggle this one
+      if (!isOpen) {
+        item.classList.add('open');
+      }
+    }
+
+    // ==================== NAVIGATION ====================
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('nav-scrolled');
+      } else {
+        navbar.classList.remove('nav-scrolled');
+      }
+    });
+
+    // Mobile menu
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+    });
+    // Close mobile menu on link click
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.remove('open'));
+    });
+
+    // ==================== THEME TOGGLE ====================
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('light');
+      document.documentElement.classList.toggle('dark');
+      lucide.createIcons();
+    });
+
+    // ==================== SCROLL REVEAL ====================
+    function observeRevealElements() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+      document.querySelectorAll('.reveal:not(.visible)').forEach(el => observer.observe(el));
+    }
+    observeRevealElements();
+
+    // ==================== COUNT UP ====================
+    function animateCountUp(el) {
+      const target = parseInt(el.dataset.target);
+      const duration = 2000;
+      const start = performance.now();
+      function update(now) {
+        const elapsed = now - start;
+        const progress = Math.min(elapsed / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        el.textContent = Math.floor(target * eased);
+        if (progress < 1) requestAnimationFrame(update);
+      }
+      requestAnimationFrame(update);
+    }
+
+    const countObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          animateCountUp(entry.target);
+          countObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.count-up').forEach(el => countObserver.observe(el));
+
+    // ==================== FORM ====================
+    document.getElementById('ctaForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const inputs = this.querySelectorAll('input');
+      const btn = this.querySelector('button[type="submit"]');
+      const originalText = btn.innerHTML;
+      btn.innerHTML = '<i data-lucide="loader-2" class="w-4 h-4 animate-spin inline"></i> Đang gửi...';
+      btn.disabled = true;
+      lucide.createIcons();
+      setTimeout(() => {
+        btn.innerHTML = '<i data-lucide="check" class="w-4 h-4 inline"></i> Đã gửi thành công!';
+        btn.classList.remove('bg-[var(--accent)]');
+        btn.classList.add('bg-green-500', 'text-white');
+        inputs.forEach(input => input.value = '');
+        lucide.createIcons();
+        setTimeout(() => {
+          btn.innerHTML = originalText;
+          btn.classList.add('bg-[var(--accent)]');
+          btn.classList.remove('bg-green-500', 'text-white');
+          btn.disabled = false;
+          lucide.createIcons();
+        }, 3000);
+      }, 1500);
+    });
+
+    // ==================== MODAL CLOSE EVENTS ====================
+    document.getElementById('productModal').addEventListener('click', function(e) {
+      if (e.target === this) closeProductModal();
+    });
+    document.getElementById('cartBackdrop').addEventListener('click', function(e) {
+      if (e.target === this) closeCart();
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        closeProductModal();
+        closeCart();
+      }
+    });
+
+    document.getElementById('cartBtn').addEventListener('click', openCart);
+
+    // ==================== HERO CAROUSEL ====================
+    (function initCarousel() {
+      const slides = document.querySelectorAll('.hero-slide');
+      const dots = document.querySelectorAll('.carousel-dot');
+      if (slides.length === 0) return;
+      let current = 0;
+      let interval = setInterval(() => {
+        slides[current].style.opacity = '0';
+        dots[current].style.backgroundColor = 'var(--border-color)';
+        current = (current + 1) % slides.length;
+        slides[current].style.opacity = '1';
+        dots[current].style.backgroundColor = 'var(--accent)';
+      }, 3000);
+      dots.forEach((dot, i) => {
+        dot.addEventListener('click', () => {
+          clearInterval(interval);
+          slides[current].style.opacity = '0';
+          dots[current].style.backgroundColor = 'var(--border-color)';
+          current = i;
+          slides[current].style.opacity = '1';
+          dots[current].style.backgroundColor = 'var(--accent)';
+          interval = setInterval(autoNext, 3000);
+        });
+      });
+      function autoNext() {
+        slides[current].style.opacity = '0';
+        dots[current].style.backgroundColor = 'var(--border-color)';
+        current = (current + 1) % slides.length;
+        slides[current].style.opacity = '1';
+        dots[current].style.backgroundColor = 'var(--accent)';
+      }
+    })();
+
+    // ==================== FALLING ROMAN NUMERALS ====================
+    (function initRomanFalling() {
+      const container = document.getElementById('romanFalling');
+      if (!container) return;
+      const numerals = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI', 'XXII', 'XXIII', 'XXIV'];
+      const count = window.innerWidth < 768 ? 18 : 30;
+      for (let i = 0; i < count; i++) {
+        const span = document.createElement('span');
+        span.className = 'roman-char';
+        span.textContent = numerals[Math.floor(Math.random() * numerals.length)];
+        span.style.left = (2 + Math.random() * 96) + '%';
+        span.style.fontSize = (0.9 + Math.random() * 1.8) + 'rem';
+        span.style.animationDuration = (18 + Math.random() * 8) + 's';
+        span.style.animationDelay = (Math.random() * 25) + 's';
+        container.appendChild(span);
+      }
+
+      // Collision detection — check every frame for numerals touching at the bottom
+      const PROXIMITY = 40; // px threshold for "touching"
+      const BOTTOM_THRESHOLD = 50; // px from viewport bottom to consider "settled"
+
+      function checkCollisions() {
+        const chars = container.querySelectorAll('.roman-char');
+        const settled = [];
+
+        // Collect settled characters (near bottom of viewport)
+        chars.forEach(char => {
+          const rect = char.getBoundingClientRect();
+          const bottomDist = window.innerHeight - rect.bottom;
+          const isVisible = parseFloat(getComputedStyle(char).opacity) > 0;
+          if (isVisible && bottomDist < BOTTOM_THRESHOLD && rect.top < window.innerHeight) {
+            settled.push({ el: char, rect, cx: rect.left + rect.width / 2, cy: rect.top + rect.height / 2 });
+          }
+        });
+
+        // Reset all
+        settled.forEach(s => s.el.classList.remove('touching'));
+
+        // Check pairwise proximity
+        for (let i = 0; i < settled.length; i++) {
+          for (let j = i + 1; j < settled.length; j++) {
+            const a = settled[i], b = settled[j];
+            const dx = a.cx - b.cx;
+            const dy = a.cy - b.cy;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            if (dist < PROXIMITY) {
+              a.el.classList.add('touching');
+              b.el.classList.add('touching');
+            }
+          }
+        }
+      }
+
+      // Run collision check every 80ms
+      setInterval(checkCollisions, 80);
+    })();
+
+    // ==================== INIT ====================
+    renderProducts();
+    renderFAQ();
+  </script>
+</body>
+</html>
